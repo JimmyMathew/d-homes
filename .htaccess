@@ -1,0 +1,52 @@
+# D-HOMES: Apache / LiteSpeed rules. See docs/PLAN.md section 1.5.
+# OpenLiteSpeed applies only the rewrite rules from this file: set headers, expiry and the 404 page in its WebAdmin console.
+
+# ===== 1. Index + error pages =====
+DirectoryIndex index.php
+ErrorDocument 404 /404.php
+# (assumes the site is at the domain root; adjust the path if it is deployed in a subfolder)
+
+# ===== 2. No directory listings =====
+Options -Indexes
+
+# ===== 3. Block private paths (mod_rewrite works on Apache, LiteSpeed AND OpenLiteSpeed) =====
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(includes|data|tools|docs|_incoming)(/|$) - [R=404,L]
+  RewriteRule (^|/)\.(?!well-known/) - [R=404,L]
+  RewriteRule \.(md|eml|py|mjs|ini|log|bak|sample)$ - [R=404,L]
+</IfModule>
+<FilesMatch "^(config\.local\.php|config\.sample\.php|.*\.(md|eml|py|mjs|ini|log|bak))$">
+  Require all denied
+</FilesMatch>
+
+# ===== 4. Security headers =====
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "frame-ancestors 'self'"
+  # Full CSP in REPORT-ONLY mode for Phase 1; switch to enforcing in Phase 2 once the console shows no violations:
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+</IfModule>
+
+# ===== 5. Caching (assets only; PHP pages are not cached by these rules) =====
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+
+# ===== 6. HTTPS redirect: TBC, enable once the domain and SSL certificate exist =====
+# <IfModule mod_rewrite.c>
+#   RewriteCond %{HTTPS} !=on
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# </IfModule>
+# Header always set Strict-Transport-Security "max-age=31536000"   # TBC: only after HTTPS is confirmed working

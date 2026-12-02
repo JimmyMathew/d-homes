@@ -1,0 +1,4 @@
+# TBC: at launch replace with "Allow: /" and the Sitemap line
+User-agent: *
+Disallow: /
+# Sitemap: https://www.DOMAIN-TBC.co.uk/sitemap.xml

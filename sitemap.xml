@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TBC: replace DOMAIN-TBC with the live domain at launch (and SITE['base_url'] in includes/site-config.php) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.DOMAIN-TBC.co.uk/</loc></url>
+  <url><loc>https://www.DOMAIN-TBC.co.uk/services.php</loc></url>
+  <url><loc>https://www.DOMAIN-TBC.co.uk/commercial-interiors.php</loc></url>
+  <url><loc>https://www.DOMAIN-TBC.co.uk/projects.php</loc></url>
+  <url><loc>https://www.DOMAIN-TBC.co.uk/contact.php</loc></url>
+  <url><loc>https://www.DOMAIN-TBC.co.uk/privacy-policy.php</loc></url>
+</urlset>

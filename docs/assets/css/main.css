@@ -1,0 +1,1836 @@
+/**
+* Based on: Restaurantly (BootstrapMade) - adapted for D-HOMES
+* Template URL: https://bootstrapmade.com/restaurantly-restaurant-template/
+* Updated: Aug 07 2024 with Bootstrap v5.3.3
+* Author: BootstrapMade.com
+* License: https://bootstrapmade.com/license/
+*/
+
+/*--------------------------------------------------------------
+# Font & Color Variables
+# Help: https://bootstrapmade.com/color-system/
+--------------------------------------------------------------*/
+/* Fonts */
+:root {
+  --default-font: "Roboto",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --heading-font: "Playfair Display",  sans-serif;
+  --nav-font: "Poppins",  sans-serif;
+}
+
+/* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
+:root { 
+  --background-color: #0c0b09; /* Background color for the entire website, including individual sections */
+  --default-color: rgba(255, 255, 255, 0.7); /* Default color used for the majority of the text content across the entire website */
+  --heading-color: #ffffff; /* Color for headings, subheadings and title throughout the website */
+  --accent-color: #cda45e; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+  --surface-color: #29261f; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
+  --contrast-color: #0c0b09; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+}
+
+/* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
+:root {
+  --nav-color: #ffffff;  /* The default color of the main navmenu links */
+  --nav-hover-color: #cda45e; /* Applied to main navmenu links when they are hovered over or active */
+  --nav-mobile-background-color: #29261f; /* Used as the background color for mobile navigation menu */
+  --nav-dropdown-background-color: #29261f; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
+  --nav-dropdown-color: #ffffff; /* Used for navigation links of the dropdown items in the navigation menu. */
+  --nav-dropdown-hover-color: #cda45e; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+}
+
+/* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
+
+.light-background {
+  --background-color: #29261f;
+  --surface-color: #464135;
+}
+
+.dark-background {
+  --background-color: #000000;
+  --default-color: #ffffff;
+  --heading-color: #ffffff;
+  --surface-color: #1a1a1a;
+  --contrast-color: #ffffff;
+}
+
+/* Smooth scroll */
+:root {
+  scroll-behavior: smooth;
+}
+
+/*--------------------------------------------------------------
+# General Styling & Shared Classes
+--------------------------------------------------------------*/
+body {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  font-family: var(--default-font);
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: color-mix(in srgb, var(--accent-color), transparent 25%);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--heading-color);
+  font-family: var(--heading-font);
+}
+
+/*--------------------------------------------------------------
+# Global Header
+--------------------------------------------------------------*/
+.header {
+  --background-color: rgba(12, 11, 9, 0.61);
+  color: var(--default-color);
+  transition: all 0.5s;
+  z-index: 997;
+}
+
+.header .topbar {
+  height: 40px;
+  padding: 0;
+  font-size: 14px;
+  transition: all 0.5s;
+}
+
+.header .branding {
+  background-color: var(--background-color);
+  min-height: 60px;
+  padding: 10px 0;
+  transition: 0.3s;
+  border-bottom: 1px solid var(--background-color);
+}
+
+.header .logo {
+  line-height: 1;
+}
+
+.header .logo img {
+  max-height: 36px;
+  margin-right: 8px;
+}
+
+.header .logo h1,
+.header .logo .sitename {
+  font-size: 30px;
+  margin: 0;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.header .btn-quote,
+.header .btn-quote:focus {
+  color: var(--default-color);
+  border: 2px solid var(--accent-color);
+  text-transform: uppercase;
+  font-size: 14px;
+  padding: 6px 24px;
+  margin: 0 5px 0 30px;
+  border-radius: 50px;
+  transition: 0.3s;
+}
+
+.header .btn-quote:hover,
+.header .btn-quote:focus:hover {
+  color: var(--default-color);
+  background: var(--accent-color);
+}
+
+.scrolled .header .topbar {
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.scrolled .header .branding {
+  border-color: color-mix(in srgb, var(--accent-color), transparent 80%);
+}
+
+/* Global Header on Scroll
+------------------------------*/
+.scrolled .header {
+  --background-color: #0c0b09;
+}
+
+/*--------------------------------------------------------------
+# Navigation Menu
+--------------------------------------------------------------*/
+/* Navmenu - Desktop */
+@media (min-width: 1200px) {
+  .navmenu {
+    padding: 0;
+  }
+
+  .navmenu ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    list-style: none;
+    align-items: center;
+  }
+
+  .navmenu li {
+    position: relative;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    color: var(--nav-color);
+    padding: 18px 15px;
+    font-size: 14px;
+    font-family: var(--nav-font);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    transition: 0.3s;
+  }
+
+  .navmenu a i,
+  .navmenu a:focus i {
+    font-size: 12px;
+    line-height: 0;
+    margin-left: 5px;
+    transition: 0.3s;
+  }
+
+  .navmenu li:last-child a {
+    padding-right: 0;
+  }
+
+  .navmenu li:hover>a,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--nav-hover-color);
+  }
+
+  .navmenu .dropdown ul {
+    margin: 0;
+    padding: 10px 0;
+    background: var(--nav-dropdown-background-color);
+    display: block;
+    position: absolute;
+    visibility: hidden;
+    left: 14px;
+    top: 130%;
+    opacity: 0;
+    transition: 0.3s;
+    border-radius: 4px;
+    z-index: 99;
+  }
+
+  .navmenu .dropdown ul li {
+    min-width: 200px;
+  }
+
+  .navmenu .dropdown ul a {
+    padding: 10px 20px;
+    font-size: 15px;
+    text-transform: none;
+    color: var(--nav-dropdown-color);
+  }
+
+  .navmenu .dropdown ul a i {
+    font-size: 12px;
+  }
+
+  .navmenu .dropdown ul a:hover,
+  .navmenu .dropdown ul .active:hover,
+  .navmenu .dropdown ul li:hover>a {
+    color: var(--nav-dropdown-hover-color);
+  }
+
+  .navmenu .dropdown:hover>ul {
+    opacity: 1;
+    top: 100%;
+    visibility: visible;
+  }
+
+  .navmenu .dropdown .dropdown ul {
+    top: 0;
+    left: -90%;
+    visibility: hidden;
+  }
+
+  .navmenu .dropdown .dropdown:hover>ul {
+    opacity: 1;
+    top: 0;
+    left: -100%;
+    visibility: visible;
+  }
+}
+
+/* Navmenu - Mobile */
+@media (max-width: 1199px) {
+  .mobile-nav-toggle {
+    color: var(--nav-color);
+    font-size: 28px;
+    line-height: 0;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .navmenu {
+    padding: 0;
+    z-index: 9997;
+  }
+
+  .navmenu ul {
+    display: none;
+    list-style: none;
+    position: absolute;
+    inset: 60px 20px 20px 20px;
+    padding: 10px 0;
+    margin: 0;
+    border-radius: 6px;
+    background-color: var(--nav-mobile-background-color);
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 9998;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    color: var(--nav-dropdown-color);
+    padding: 10px 20px;
+    font-family: var(--nav-font);
+    font-size: 17px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    transition: 0.3s;
+  }
+
+  .navmenu a i,
+  .navmenu a:focus i {
+    font-size: 12px;
+    line-height: 0;
+    margin-left: 5px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: 0.3s;
+    background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
+  }
+
+  .navmenu a i:hover,
+  .navmenu a:focus i:hover {
+    background-color: var(--accent-color);
+    color: var(--contrast-color);
+  }
+
+  .navmenu a:hover,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--nav-dropdown-hover-color);
+  }
+
+  .navmenu .active i,
+  .navmenu .active:focus i {
+    background-color: var(--accent-color);
+    color: var(--contrast-color);
+    transform: rotate(180deg);
+  }
+
+  .navmenu .dropdown ul {
+    position: static;
+    display: none;
+    z-index: 99;
+    padding: 10px 0;
+    margin: 10px 20px;
+    background-color: var(--nav-dropdown-background-color);
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    box-shadow: none;
+    transition: all 0.5s ease-in-out;
+  }
+
+  .navmenu .dropdown ul ul {
+    background-color: rgba(33, 37, 41, 0.1);
+  }
+
+  .navmenu .dropdown>.dropdown-active {
+    display: block;
+    background-color: rgba(33, 37, 41, 0.03);
+  }
+
+  .mobile-nav-active {
+    overflow: hidden;
+  }
+
+  .mobile-nav-active .mobile-nav-toggle {
+    color: #fff;
+    position: absolute;
+    font-size: 32px;
+    top: 15px;
+    right: 15px;
+    margin-right: 0;
+    z-index: 9999;
+  }
+
+  .mobile-nav-active .navmenu {
+    position: fixed;
+    overflow: hidden;
+    inset: 0;
+    background: rgba(33, 37, 41, 0.8);
+    transition: 0.3s;
+  }
+
+  .mobile-nav-active .navmenu>ul {
+    display: block;
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Footer
+--------------------------------------------------------------*/
+.footer {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  font-size: 14px;
+  padding-bottom: 50px;
+  position: relative;
+}
+
+.footer .footer-top {
+  padding-top: 50px;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+}
+
+.footer .footer-about .logo {
+  line-height: 1;
+  margin-bottom: 25px;
+}
+
+.footer .footer-about .logo img {
+  max-height: 40px;
+  margin-right: 6px;
+}
+
+.footer .footer-about .logo span {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-family: var(--heading-font);
+  color: var(--heading-color);
+}
+
+.footer .footer-about p {
+  font-size: 14px;
+  font-family: var(--heading-font);
+}
+
+.footer .social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 50%);
+  font-size: 16px;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.footer .social-links a:hover {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.footer h4 {
+  font-size: 16px;
+  font-weight: bold;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.footer .footer-links {
+  margin-bottom: 30px;
+}
+
+.footer .footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer .footer-links ul i {
+  padding-right: 2px;
+  font-size: 12px;
+  line-height: 0;
+}
+
+.footer .footer-links ul li {
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+}
+
+.footer .footer-links ul li:first-child {
+  padding-top: 0;
+}
+
+.footer .footer-links ul a {
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  display: inline-block;
+  line-height: 1;
+}
+
+.footer .footer-links ul a:hover {
+  color: var(--accent-color);
+}
+
+.footer .footer-contact p {
+  margin-bottom: 5px;
+}
+
+.footer .copyright {
+  padding-top: 25px;
+  padding-bottom: 25px;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+}
+
+.footer .copyright p {
+  margin-bottom: 0;
+}
+
+.footer .credits {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+/*--------------------------------------------------------------
+# Scroll Top Button
+--------------------------------------------------------------*/
+.scroll-top {
+  position: fixed;
+  visibility: hidden;
+  opacity: 0;
+  right: 15px;
+  bottom: 15px;
+  z-index: 99999;
+  background-color: var(--accent-color);
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  transition: all 0.4s;
+}
+
+.scroll-top i {
+  font-size: 24px;
+  color: var(--contrast-color);
+  line-height: 0;
+}
+
+.scroll-top:hover {
+  background-color: color-mix(in srgb, var(--accent-color), transparent 20%);
+  color: var(--contrast-color);
+}
+
+.scroll-top.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/*--------------------------------------------------------------
+# Disable aos animation delay on mobile devices
+--------------------------------------------------------------*/
+@media screen and (max-width: 768px) {
+  [data-aos-delay] {
+    transition-delay: 0 !important;
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Page Titles & Breadcrumbs
+--------------------------------------------------------------*/
+.page-title {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 160px 0 80px 0;
+  text-align: center;
+  position: relative;
+}
+
+.page-title:before {
+  content: "";
+  background-color: color-mix(in srgb, var(--background-color), transparent 30%);
+  position: absolute;
+  inset: 0;
+}
+
+.page-title h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.page-title .breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.page-title .breadcrumbs ol li+li {
+  padding-left: 10px;
+}
+
+.page-title .breadcrumbs ol li+li::before {
+  content: "/";
+  display: inline-block;
+  padding-right: 10px;
+  color: color-mix(in srgb, var(--default-color), transparent 50%);
+}
+
+/*--------------------------------------------------------------
+# Global Sections
+--------------------------------------------------------------*/
+section,
+.section {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  padding: 60px 0;
+  scroll-margin-top: 77px;
+  overflow: clip;
+}
+
+@media (max-width: 1199px) {
+
+  section,
+  .section {
+    scroll-margin-top: 60px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Section Titles
+--------------------------------------------------------------*/
+.section-title {
+  padding-bottom: 60px;
+  position: relative;
+}
+
+/*--------------------------------------------------------------
+# Hero Section
+--------------------------------------------------------------*/
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  padding: 80px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--default-color);
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.hero:before {
+  content: "";
+  background: color-mix(in srgb, var(--background-color), transparent 50%);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 3;
+}
+
+.hero h1,
+.hero h2 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.hero h1 span,
+.hero h2 span {
+  color: var(--accent-color);
+}
+
+.hero p {
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  margin: 10px 0 0 0;
+  font-size: 24px;
+}
+
+.hero .cta-btn:first-child {
+  margin-right: 10px;
+}
+
+@media (max-width: 768px) {
+  .hero h1,
+  .hero h2 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 18px;
+  }
+}
+
+/*--------------------------------------------------------------
+# About Section
+--------------------------------------------------------------*/
+.about {
+  position: relative;
+  padding: 80px 0;
+}
+
+.about .container {
+  position: relative;
+}
+
+.about .content h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.about .content .fst-italic {
+  color: color-mix(in srgb, var(--default-color), var(--contrast-color) 50%);
+}
+
+.about .content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about .content ul li {
+  padding: 10px 0 0 0;
+  display: flex;
+}
+
+.about .content ul i {
+  color: var(--accent-color);
+  margin-right: 0.5rem;
+  line-height: 1.2;
+  font-size: 1.25rem;
+}
+
+.about .content p:last-child {
+  margin-bottom: 0;
+}
+
+.about .about-img {
+  border: 6px solid color-mix(in srgb, var(--default-color), transparent 80%);
+  transition: 0.3s;
+}
+
+.about .about-img:hover {
+  transform: scale(1.03);
+}
+
+/*--------------------------------------------------------------
+# Why Us Section
+--------------------------------------------------------------*/
+.why-us .card-item {
+  background: color-mix(in srgb, var(--default-color), transparent 95%);
+  padding: 50px 30px;
+  transition: all ease-in-out 0.3s;
+  height: 100%;
+  position: relative;
+}
+
+.why-us .card-item span {
+  color: var(--accent-color);
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.why-us .card-item h3,
+.why-us .card-item h4 {
+  font-size: 24px;
+  font-weight: 600;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.why-us .card-item h4 a {
+  color: var(--heading-color);
+}
+
+.why-us .card-item p {
+  font-size: 15px;
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
+  margin: 0;
+  padding: 0;
+}
+
+.why-us .card-item:hover {
+  background: var(--accent-color);
+  padding: 30px 30px 70px 30px;
+}
+
+.why-us .card-item:hover span,
+.why-us .card-item:hover h3,
+.why-us .card-item:hover h4 a,
+.why-us .card-item:hover p {
+  color: var(--contrast-color);
+}
+
+/*--------------------------------------------------------------
+# Contact Section
+--------------------------------------------------------------*/
+.contact {
+  background-color: color-mix(in srgb, var(--background-color) 90%, white 5%);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-color), transparent 90%);
+}
+
+.contact .info-item+.info-item {
+  margin-top: 40px;
+}
+
+.contact .info-item i {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  font-size: 20px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+  transition: all 0.3s ease-in-out;
+  margin-right: 15px;
+}
+
+.contact .info-item h3 {
+  padding: 0;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.contact .info-item p {
+  padding: 0;
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+/*--------------------------------------------------------------
+# Top Bar contact links (markup: <a><i></i> text</a>)
+--------------------------------------------------------------*/
+.header .topbar .contact-info a,
+.header .topbar .topbar-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--default-color);
+  line-height: 1;
+}
+
+.header .topbar .contact-info a {
+  transition: 0.3s;
+}
+
+.header .topbar .contact-info a i,
+.header .topbar .topbar-area i {
+  font-style: normal;
+  color: var(--accent-color);
+}
+
+.header .topbar .contact-info a[href]:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+@media (max-width: 575px) {
+  .header .topbar .contact-info a {
+    font-size: 13px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Buttons (shared pill-outline button, copied from the template's hero CTA)
+--------------------------------------------------------------*/
+.cta-btn {
+  color: var(--default-color);
+  border: 2px solid var(--accent-color);
+  font-weight: 400;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-block;
+  padding: 8px 30px;
+  border-radius: 50px;
+  transition: 0.3s;
+  flex-shrink: 0;
+  background: none;
+}
+
+.cta-btn:hover {
+  color: var(--default-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 20%);
+}
+
+.cta-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cta-btn-group.justify-content-center {
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .cta-btn {
+    font-size: 12px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Hero additions (eyebrow, scroll cue)
+--------------------------------------------------------------*/
+.hero .hero-eyebrow {
+  font-family: var(--nav-font);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--accent-color);
+  margin: 0 0 12px 0;
+}
+
+.hero .hero-scroll {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--accent-color);
+  animation: hero-bounce 2s ease-in-out infinite;
+}
+
+@keyframes hero-bounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 8px); }
+}
+
+/*--------------------------------------------------------------
+# Section titles: small label + visible h2 (same look as the template's h2 + p)
+--------------------------------------------------------------*/
+.section-title .section-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0;
+  line-height: 1px;
+  margin: 0;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  position: relative;
+}
+
+.section-title .section-label::after {
+  content: "";
+  width: 120px;
+  height: 1px;
+  display: inline-block;
+  background: var(--accent-color);
+  margin: 4px 10px;
+}
+
+.section-title h2 {
+  color: var(--accent-color);
+  margin: 0;
+  padding: 0;
+  font-size: 36px;
+  line-height: 1.5;
+  font-weight: 600;
+  font-family: var(--heading-font);
+}
+
+.section-title .section-intro {
+  max-width: 820px;
+  margin: 12px 0 0 0;
+}
+
+.section-title.text-center .section-label::after {
+  display: none;
+}
+
+/*--------------------------------------------------------------
+# Placeholder helpers (TBC content)
+--------------------------------------------------------------*/
+.placeholder-note {
+  background: var(--surface-color);
+  border-left: 4px solid var(--accent-color);
+  padding: 12px 18px;
+  font-size: 14px;
+  margin: 0 0 30px 0;
+  color: var(--default-color);
+}
+
+.placeholder-note i {
+  color: var(--accent-color);
+  margin-right: 8px;
+}
+
+body.show-placeholders [data-placeholder] {
+  outline: 2px dashed #d33 !important;
+  outline-offset: 2px;
+}
+
+/*--------------------------------------------------------------
+# Check list (reusable tick list)
+--------------------------------------------------------------*/
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.check-list li {
+  display: flex;
+  padding: 6px 0;
+}
+
+.check-list li i {
+  color: var(--accent-color);
+  margin-right: 0.5rem;
+  line-height: 1.4;
+  font-size: 1.15rem;
+}
+
+.text-link {
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/*--------------------------------------------------------------
+# Services Cards (home) and Sector Cards (commercial)
+--------------------------------------------------------------*/
+.service-card,
+.sector-card {
+  background: var(--surface-color);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all ease-in-out 0.3s;
+}
+
+.service-card img,
+.sector-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.service-card .card-body-dh,
+.sector-card .card-body-dh {
+  padding: 26px 24px 30px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.service-card .service-icon,
+.sector-card .service-icon {
+  color: var(--accent-color);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.service-card h3,
+.sector-card h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 14px 0 10px 0;
+}
+
+.service-card p,
+.sector-card p {
+  font-size: 15px;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  margin: 0 0 18px 0;
+}
+
+.service-card .more {
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.service-card:hover,
+.sector-card:hover {
+  background: var(--accent-color);
+}
+
+.service-card:hover .service-icon,
+.service-card:hover h3,
+.service-card:hover p,
+.service-card:hover .more,
+.sector-card:hover .service-icon,
+.sector-card:hover h3,
+.sector-card:hover p {
+  color: var(--contrast-color);
+}
+
+/*--------------------------------------------------------------
+# Service Detail (services page) and jump links
+--------------------------------------------------------------*/
+.service-jump {
+  position: sticky;
+  top: 60px;
+  z-index: 900;
+  background: var(--background-color);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-color), transparent 80%);
+  padding: 14px 0;
+}
+
+.service-jump ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.service-jump a {
+  display: inline-block;
+  font-family: var(--nav-font);
+  font-size: 13px;
+  color: var(--default-color);
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 40%);
+  border-radius: 50px;
+  padding: 6px 16px;
+}
+
+.service-jump a:hover {
+  background: var(--accent-color);
+  color: var(--contrast-color);
+}
+
+.service-detail {
+  padding: 80px 0;
+}
+
+.service-detail img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 6px solid color-mix(in srgb, var(--default-color), transparent 80%);
+}
+
+.service-detail .service-label {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 8px;
+}
+
+.service-detail .service-label i {
+  margin-right: 8px;
+}
+
+.service-detail h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+/*--------------------------------------------------------------
+# Featured Work (home thumbnails)
+--------------------------------------------------------------*/
+.project-thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.project-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: all ease-in-out 0.4s;
+}
+
+.project-thumb:hover img {
+  transform: scale(1.08);
+}
+
+.project-thumb .caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 18px 16px 18px;
+  background: linear-gradient(to top, color-mix(in srgb, var(--background-color), transparent 5%), transparent);
+  color: var(--heading-color);
+}
+
+.project-thumb .caption .cat {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
+.project-thumb .caption .title {
+  font-family: var(--heading-font);
+  font-size: 18px;
+}
+
+/*--------------------------------------------------------------
+# Coverage
+--------------------------------------------------------------*/
+.nation-tile {
+  background: var(--surface-color);
+  text-align: center;
+  padding: 36px 24px;
+  height: 100%;
+}
+
+.nation-tile i {
+  color: var(--accent-color);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.nation-tile h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 14px 0 8px 0;
+}
+
+.nation-tile p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/*--------------------------------------------------------------
+# CTA Band (Start Your Project)
+--------------------------------------------------------------*/
+.cta-band {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  padding: 100px 0;
+}
+
+.cta-band .cta-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.cta-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--background-color), transparent 25%);
+  z-index: -1;
+}
+
+.cta-band h2 {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.cta-band p {
+  max-width: 780px;
+  margin: 14px auto 28px auto;
+  font-size: 18px;
+}
+
+/*--------------------------------------------------------------
+# Commercial: process steps
+--------------------------------------------------------------*/
+.process-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.process-steps .step {
+  position: relative;
+  text-align: center;
+}
+
+.process-steps .step-icon {
+  position: relative;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--accent-color);
+  background: var(--background-color);
+  color: var(--accent-color);
+  font-size: 28px;
+}
+
+.process-steps h3 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.process-steps p {
+  font-size: 15px;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .process-steps .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 36px;
+    left: calc(50% + 50px);
+    width: calc(100% - 100px + 30px);
+    border-top: 1px dashed color-mix(in srgb, var(--accent-color), transparent 40%);
+  }
+}
+
+@media (max-width: 767px) {
+  .process-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*--------------------------------------------------------------
+# Projects page
+--------------------------------------------------------------*/
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.project-filters button {
+  background: none;
+  border: 2px solid transparent;
+  color: var(--default-color);
+  font-family: var(--heading-font);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all ease-in-out 0.3s;
+}
+
+.project-filters button:hover,
+.project-filters button.filter-active {
+  color: var(--accent-color);
+}
+
+.project-filters button.filter-active {
+  border-color: var(--accent-color);
+}
+
+.project-item.is-hidden {
+  display: none;
+}
+
+.project-card {
+  background: var(--surface-color);
+  height: 100%;
+}
+
+.project-card > a {
+  display: block;
+  overflow: hidden;
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: all ease-in-out 0.4s;
+}
+
+.project-card > a:hover img {
+  transform: scale(1.06);
+}
+
+.project-card .project-body {
+  padding: 20px 22px 24px 22px;
+}
+
+.project-card .project-cat {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
+.project-card h3 {
+  font-size: 20px;
+  margin: 6px 0 14px 0;
+}
+
+.project-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.project-meta dt {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
+.project-meta dd {
+  margin: 0;
+}
+
+/*--------------------------------------------------------------
+# Before / After slider (native range input, no library)
+--------------------------------------------------------------*/
+.ba-slider {
+  margin: 0;
+}
+
+.ba-frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  user-select: none;
+}
+
+.ba-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ba-before {
+  clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+}
+
+.ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos, 50%);
+  width: 3px;
+  background: var(--heading-color);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ba-handle i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  font-size: 20px;
+}
+
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.ba-frame:has(.ba-range:focus-visible) .ba-handle {
+  outline: 3px solid var(--accent-color);
+}
+
+.ba-label {
+  position: absolute;
+  top: 12px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--background-color), transparent 25%);
+  color: var(--heading-color);
+  pointer-events: none;
+}
+
+.ba-label-before {
+  left: 12px;
+}
+
+.ba-label-after {
+  right: 12px;
+}
+
+.ba-slider figcaption {
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/*--------------------------------------------------------------
+# Contact page and quote form
+--------------------------------------------------------------*/
+.contact .info-item a {
+  color: var(--default-color);
+}
+
+.contact .info-item a[href]:hover {
+  color: var(--accent-color);
+}
+
+.contact .quote-form label,
+.contact .quote-form legend {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--heading-color);
+  float: none;
+  width: auto;
+}
+
+.contact .quote-form .req {
+  color: var(--accent-color);
+}
+
+.contact .quote-form input[type=text],
+.contact .quote-form input[type=email],
+.contact .quote-form input[type=tel],
+.contact .quote-form input[type=file],
+.contact .quote-form select,
+.contact .quote-form textarea {
+  font-size: 14px;
+  padding: 10px 15px;
+  box-shadow: none;
+  border-radius: 0;
+  color: var(--default-color);
+  background-color: color-mix(in srgb, var(--background-color), transparent 50%);
+  border-color: color-mix(in srgb, var(--accent-color), transparent 70%);
+}
+
+.contact .quote-form input[type=text]:focus,
+.contact .quote-form input[type=email]:focus,
+.contact .quote-form input[type=tel]:focus,
+.contact .quote-form input[type=file]:focus,
+.contact .quote-form select:focus,
+.contact .quote-form textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: none;
+}
+
+.contact .quote-form select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23cda45e' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.contact .quote-form select option {
+  background: var(--surface-color);
+  color: var(--heading-color);
+}
+
+.contact .quote-form input[type=file]::file-selector-button {
+  background: var(--surface-color);
+  color: var(--default-color);
+  border: 0;
+  border-right: 1px solid color-mix(in srgb, var(--accent-color), transparent 70%);
+}
+
+.contact .quote-form .form-check-input {
+  background-color: transparent;
+  border-color: color-mix(in srgb, var(--accent-color), transparent 30%);
+  box-shadow: none;
+}
+
+.contact .quote-form .form-check-input:checked {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.contact .quote-form .form-check-label {
+  font-weight: 400;
+  color: var(--default-color);
+}
+
+.contact .quote-form .form-text {
+  color: color-mix(in srgb, var(--default-color), transparent 25%);
+  font-size: 13px;
+}
+
+.contact .quote-form .invalid-feedback {
+  color: #ff8a8a;
+  font-size: 13px;
+}
+
+.contact .quote-form .is-invalid {
+  border-color: #ff8a8a;
+}
+
+.contact .quote-form fieldset.is-invalid .invalid-feedback,
+.contact .quote-form.was-validated fieldset:has(:invalid) .invalid-feedback {
+  display: block;
+}
+
+.contact .quote-form button[type=submit] {
+  color: var(--default-color);
+  background: none;
+  border: 2px solid var(--accent-color);
+  padding: 8px 36px;
+  transition: 0.4s;
+  border-radius: 50px;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.contact .quote-form button[type=submit]:hover {
+  background: var(--accent-color);
+}
+
+.contact .quote-form button[type=submit]:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.quote-form .hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Form status (same colours as the template's sent / error messages) */
+.form-status {
+  display: none;
+  padding: 15px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.form-status.is-success {
+  display: block;
+  color: #ffffff;
+  background: #059652;
+  text-align: center;
+}
+
+.form-status.is-error {
+  display: block;
+  color: #ffffff;
+  background: #df1529;
+  text-align: left;
+}
+
+.form-status.is-loading {
+  display: block;
+  background: var(--surface-color);
+  text-align: center;
+}
+
+.form-status.is-loading:before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  margin: 0 10px -6px 0;
+  border: 3px solid var(--accent-color);
+  border-top-color: var(--surface-color);
+  animation: form-status-loading 1s linear infinite;
+}
+
+@keyframes form-status-loading {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/*--------------------------------------------------------------
+# Footer additions
+--------------------------------------------------------------*/
+.footer .footer-contact a {
+  color: var(--default-color);
+}
+
+.footer .footer-contact a[href]:hover {
+  color: var(--accent-color);
+}
+
+.footer .footer-cta p {
+  margin-bottom: 20px;
+}
+
+.footer .copyright .legal-line {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/*--------------------------------------------------------------
+# Prose pages (privacy policy) and 404
+--------------------------------------------------------------*/
+.legal-copy h2 {
+  font-size: 24px;
+  margin: 36px 0 12px 0;
+}
+
+.legal-copy h2:first-child {
+  margin-top: 0;
+}
+
+.legal-copy ul {
+  padding-left: 1.2rem;
+}
+
+.error-page {
+  text-align: center;
+  padding: 200px 0 100px 0;
+  min-height: 70vh;
+}
+
+.error-page h1 {
+  font-size: 42px;
+  font-weight: 700;
+}
+
+/*--------------------------------------------------------------
+# Accessibility
+--------------------------------------------------------------*/
+:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100000;
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  padding: 10px 16px;
+}
+
+.skip-link:focus {
+  left: 10px;
+  top: 10px;
+  color: var(--contrast-color);
+}
+
+.mobile-nav-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+/* The wordmark is a span (the page's h1 is in the hero), so give it the heading font the old h1 had */
+.header .logo .sitename {
+  font-family: var(--heading-font);
+}
+
+/* Services dropdown opens on keyboard focus as well as hover (desktop) */
+@media (min-width: 1200px) {
+  .navmenu .dropdown:focus-within > ul {
+    opacity: 1;
+    top: 100%;
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Whole-card links (stretched-link needs a positioned card) */
+.service-card,
+.sector-card {
+  position: relative;
+}
+
+/* width/height attributes are for layout stability only; let the aspect-ratio rules size the images */
+.service-card img,
+.sector-card img,
+.service-detail img,
+.project-thumb img,
+.project-card img {
+  height: auto;
+}
+
+/* Anchored service sections sit below the sticky jump bar */
+.service-detail {
+  scroll-margin-top: 140px;
+}

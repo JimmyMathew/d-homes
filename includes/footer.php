@@ -54,6 +54,7 @@ $social_icons = [
           <ul>
             <li><a href="<?= $base ?>commercial-interiors.php">Commercial Interiors</a></li>
             <li><a href="<?= $base ?>projects.php">Our Projects</a></li>
+            <li><a href="<?= $base ?>index.php#testimonials">Testimonials</a></li>
             <li><a href="<?= $base ?>contact.php">Request a Quote</a></li>
             <li><a href="<?= $base ?>privacy-policy.php">Privacy Policy</a></li>
           </ul>

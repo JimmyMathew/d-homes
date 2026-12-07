@@ -290,8 +290,67 @@ require __DIR__ . '/includes/header.php';
 
     </section><!-- /Why Choose Section -->
 
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <span class="section-label">Testimonials</span>
+        <h2>What our customers say</h2>
+      </div>
+
+      <div class="container">
+
+        <!-- TBC: SAMPLE testimonials for the client preview only. Replace with real reviews that the customers have
+             agreed to publish (fake reviews are banned by the UK DMCC Act 2024). Remove this section if there are none. -->
+        <div class="row gy-5">
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="testimonial-item" data-placeholder="sample">
+              <p>
+                <i class="bi bi-quote quote-icon-left" aria-hidden="true"></i>
+                <span>The media wall has completely transformed our living room. The team were tidy, on time, and the finish is superb. We couldn't be happier.</span>
+                <i class="bi bi-quote quote-icon-right" aria-hidden="true"></i>
+              </p>
+              <span class="testimonial-avatar" aria-hidden="true">SM</span>
+              <strong class="testimonial-name">Sarah M.</strong>
+              <span class="testimonial-role">Homeowner, Leeds</span>
+            </div>
+          </div><!-- End testimonial item -->
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="testimonial-item" data-placeholder="sample">
+              <p>
+                <i class="bi bi-quote quote-icon-left" aria-hidden="true"></i>
+                <span>From the first visit to the final fitting, everything was explained clearly. Our new herringbone floor looks fantastic and was fitted with real care.</span>
+                <i class="bi bi-quote quote-icon-right" aria-hidden="true"></i>
+              </p>
+              <span class="testimonial-avatar" aria-hidden="true">JT</span>
+              <strong class="testimonial-name">James &amp; Emma T.</strong>
+              <span class="testimonial-role">Homeowners, Bristol</span>
+            </div>
+          </div><!-- End testimonial item -->
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="testimonial-item" data-placeholder="sample">
+              <p>
+                <i class="bi bi-quote quote-icon-left" aria-hidden="true"></i>
+                <span>They fitted out our reception area with minimal disruption to the business. Clients comment on it every time they visit.</span>
+                <i class="bi bi-quote quote-icon-right" aria-hidden="true"></i>
+              </p>
+              <span class="testimonial-avatar" aria-hidden="true">DR</span>
+              <strong class="testimonial-name">David R.</strong>
+              <span class="testimonial-role">Office Manager, Glasgow</span>
+            </div>
+          </div><!-- End testimonial item -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Testimonials Section -->
+
     <!-- Coverage Section -->
-    <section id="coverage" class="coverage section">
+    <section id="coverage" class="coverage section light-background">
 
       <div class="container section-title" data-aos="fade-up">
         <span class="section-label">Where we work</span>

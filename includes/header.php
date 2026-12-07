@@ -33,6 +33,7 @@ $nav = [
     ]],
     ['slug' => 'commercial', 'href' => 'commercial-interiors.php', 'label' => 'Commercial Interiors'],
     ['slug' => 'projects', 'href' => 'projects.php', 'label' => 'Our Projects'],
+    ['slug' => 'testimonials', 'href' => 'index.php#testimonials', 'label' => 'Testimonials'],   // section on the home page
     ['slug' => 'contact', 'href' => 'contact.php', 'label' => 'Contact'],
 ];
 ?>

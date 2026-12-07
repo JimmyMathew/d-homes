@@ -118,6 +118,7 @@ On OpenLiteSpeed only the rewrite rules in `.htaccess` apply: set the headers, e
 - [ ] BootstrapMade Pro licence bought (then the footer credit may be removed)
 - [ ] All `TBC` placeholders replaced (grep above returns nothing; `?placeholders=1` shows no outlines)
 - [ ] Real project photos in place; "example imagery" notices removed
+- [ ] The **sample testimonials** on the home page replaced with real reviews that customers agreed to publish (or the section removed). Fake reviews are banned by the UK DMCC Act 2024.
 - [ ] `SITE['base_url']` set to the live domain; `DOMAIN-TBC` replaced in `sitemap.xml` and `robots.txt`
 - [ ] `SITE_NOINDEX` set to `false` in `includes/site-config.php`, `robots.txt` changed from `Disallow: /`, and the `Sitemap:` line enabled
 - [ ] HTTPS redirect block in `.htaccess` enabled once the certificate works

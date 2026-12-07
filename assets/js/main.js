@@ -115,11 +115,13 @@
   /**
    * Initiate glightbox
    */
-  if (window.GLightbox && document.querySelector('.glightbox')) {
-    GLightbox({
-      selector: '.glightbox'
-    });
+  let lightbox = null;
+  function initLightbox() {
+    if (!window.GLightbox) return;
+    if (lightbox) lightbox.destroy();
+    lightbox = document.querySelector('.glightbox') ? GLightbox({ selector: '.glightbox' }) : null;
   }
+  initLightbox();
 
   /**
    * Project filter (projects page)
@@ -135,8 +137,13 @@
         b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
       });
       items.forEach(item => {
-        item.classList.toggle('is-hidden', filter !== '*' && item.dataset.category !== filter);
+        const hidden = filter !== '*' && item.dataset.category !== filter;
+        item.classList.toggle('is-hidden', hidden);
+        // only the projects on show take part in the lightbox, so the arrows never open a hidden one
+        const link = item.querySelector('a[data-gallery]');
+        if (link) link.classList.toggle('glightbox', !hidden);
       });
+      initLightbox();
       if (window.AOS && AOS.refresh) AOS.refresh();
     }
 

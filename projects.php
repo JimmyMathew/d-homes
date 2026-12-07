@@ -62,7 +62,7 @@ require __DIR__ . '/includes/header.php';
 <?php foreach ($projects as $i => [$cat, $catLabel, $file, $alt]): $n = sprintf('%02d', $i + 1); ?>
           <article class="col-lg-4 col-md-6 project-item" data-category="<?= e($cat) ?>">
             <div class="project-card">
-              <a href="assets/img/projects/<?= e($file) ?>.webp" class="glightbox" data-gallery="project-<?= $n ?>" data-glightbox="title: [Project title TBC]; description: Example image – placeholder">
+              <a href="assets/img/projects/<?= e($file) ?>.webp" class="glightbox" data-gallery="project-photos">
                 <img src="assets/img/projects/<?= e($file) ?>-thumb.webp" alt="<?= e($alt) ?> (example image)" width="800" height="600" loading="lazy" decoding="async" data-placeholder="image">
               </a>
               <div class="project-body">
